@@ -21,6 +21,7 @@ export default function WritingPage() {
                                         <Link
                                             href={`/writing/${piece.slug}`}
                                             className="text-lg font-bold text-neutral-700 no-underline decoration-neutral-400 underline-offset-4 transition-colors hover:text-neutral-900 hover:underline"
+                                            data-attr={`Writing: ${piece.title}`}
                                         >
                                             {piece.title}
                                         </Link>

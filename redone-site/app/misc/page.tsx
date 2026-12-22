@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MiscZoomLightbox } from '@/components/MiscZoomLightbox';
+import { capture } from '@/lib/analytics';
 
 const FOOD = '/static/misc/food.png';
 const BIKE = '/static/misc/bike.JPG';
@@ -74,9 +75,13 @@ export default function MiscPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <button
                   type="button"
-                  onClick={() => setExpanded('food')}
+                  onClick={() => {
+                    capture('misc_image_opened', { image: 'food' });
+                    setExpanded('food');
+                  }}
                   className="group w-full cursor-zoom-in border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2"
                   aria-label="Open food image larger"
+                  data-attr="Misc: Food"
                 >
                   <img
                     src={FOOD}
@@ -110,9 +115,13 @@ export default function MiscPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <button
                   type="button"
-                  onClick={() => setExpanded('bike')}
+                  onClick={() => {
+                    capture('misc_image_opened', { image: 'bike' });
+                    setExpanded('bike');
+                  }}
                   className="group w-full cursor-zoom-in border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2"
                   aria-label="Open bike image larger"
+                  data-attr="Misc: Bike"
                 >
                   <img
                     src={BIKE}

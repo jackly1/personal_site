@@ -29,6 +29,7 @@ export default function SiteHeader() {
                   href="/"
                   className="text-center text-xl font-bold tracking-wider text-neutral-900"
                   aria-current={isHome ? 'page' : undefined}
+                  data-attr="Nav: Home"
               >
                   JACK LILLE YERINGTON
               </Link>
@@ -36,16 +37,16 @@ export default function SiteHeader() {
                   className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs"
                   aria-label="Main"
               >
-                  <Link href="/bio" className={navLinkClass(about)}>
+                  <Link href="/bio" className={navLinkClass(about)} data-attr="Nav: About">
                       About
                   </Link>
-                  <Link href="/projects" className={navLinkClass(projects)}>
+                  <Link href="/projects" className={navLinkClass(projects)} data-attr="Nav: Projects">
                       Projects
                   </Link>
-                  <Link href="/interests" className={navLinkClass(interests)}>
+                  <Link href="/interests" className={navLinkClass(interests)} data-attr="Nav: Interests">
                       Interests
                   </Link>
-                  <Link href="/misc" className={navLinkClass(misc)}>
+                  <Link href="/misc" className={navLinkClass(misc)} data-attr="Nav: Misc">
                       Misc
                   </Link>
               </nav>
@@ -57,6 +58,7 @@ export default function SiteHeader() {
                   href="/"
                   className="text-center text-2xl font-bold tracking-wider text-neutral-900 sm:text-3xl"
                   aria-current={isHome ? 'page' : undefined}
+                  data-attr="Nav: Home"
               >
                   JACK LILLE YERINGTON
               </Link>
@@ -64,16 +66,16 @@ export default function SiteHeader() {
                   className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm"
                   aria-label="Main"
               >
-                  <Link href="/bio" className={navLinkClass(about)}>
+                  <Link href="/bio" className={navLinkClass(about)} data-attr="Nav: About">
                       About
                   </Link>
-                  <Link href="/projects" className={navLinkClass(projects)}>
+                  <Link href="/projects" className={navLinkClass(projects)} data-attr="Nav: Projects">
                       Projects
                   </Link>
-                  <Link href="/interests" className={navLinkClass(interests)}>
+                  <Link href="/interests" className={navLinkClass(interests)} data-attr="Nav: Interests">
                       Interests
                   </Link>
-                  <Link href="/misc" className={navLinkClass(misc)}>
+                  <Link href="/misc" className={navLinkClass(misc)} data-attr="Nav: Misc">
                       Misc
                   </Link>
               </nav>
@@ -86,10 +88,10 @@ export default function SiteHeader() {
                       className="flex flex-row flex-nowrap items-center justify-end gap-3 md:gap-5 text-xs md:text-sm"
                       aria-label="Primary left"
                   >
-                      <Link href="/bio" className={navLinkClass(about)}>
+                      <Link href="/bio" className={navLinkClass(about)} data-attr="Nav: About">
                           About
                       </Link>
-                      <Link href="/projects" className={navLinkClass(projects)}>
+                      <Link href="/projects" className={navLinkClass(projects)} data-attr="Nav: Projects">
                           Projects
                       </Link>
                   </nav>
@@ -99,6 +101,7 @@ export default function SiteHeader() {
                   href="/"
                   className="shrink-0 px-1 text-center text-xl font-bold tracking-wider text-neutral-900 sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl"
                   aria-current={isHome ? 'page' : undefined}
+                  data-attr="Nav: Home"
               >
                   JACK LILLE YERINGTON
               </Link>
@@ -108,10 +111,10 @@ export default function SiteHeader() {
                       className="flex flex-row flex-nowrap items-center justify-start gap-3 md:gap-5 text-xs md:text-sm"
                       aria-label="Primary right"
                   >
-                      <Link href="/interests" className={navLinkClass(interests)}>
+                      <Link href="/interests" className={navLinkClass(interests)} data-attr="Nav: Interests">
                           Interests
                       </Link>
-                      <Link href="/misc" className={navLinkClass(misc)}>
+                      <Link href="/misc" className={navLinkClass(misc)} data-attr="Nav: Misc">
                           Misc
                       </Link>
                   </nav>
@@ -121,6 +124,7 @@ export default function SiteHeader() {
                           className="hidden text-neutral-500 transition-colors hover:text-neutral-900 xl:inline-flex"
                           title="Email"
                           aria-label="Email"
+                          data-attr="Contact: Email"
                       >
                           <svg
                               className="h-6 w-6"
@@ -144,6 +148,7 @@ export default function SiteHeader() {
                           className="hidden text-neutral-500 transition-colors hover:text-neutral-900 xl:inline-flex"
                           title="LinkedIn"
                           aria-label="LinkedIn"
+                          data-attr="Contact: LinkedIn"
                       >
                           <svg
                               className="h-6 w-6"

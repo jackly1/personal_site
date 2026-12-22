@@ -128,6 +128,7 @@ export default function ProjectsPage() {
                                               target="_blank"
                                               rel="noopener noreferrer"
                                               className="text-neutral-500 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-800"
+                                              data-attr={`Project: ${project.title}`}
                                           >
                                               {project.linkLabel ?? "View site"}
                                           </a>
@@ -138,6 +139,7 @@ export default function ProjectsPage() {
                                               target="_blank"
                                               rel="noopener noreferrer"
                                               className="text-neutral-500 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-800"
+                                              data-attr={`Project GitHub: ${project.title}`}
                                           >
                                               {project.linkLabel ?? "GitHub"}
                                           </a>

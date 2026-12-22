@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { WritingMarkdown } from "@/components/WritingMarkdown";
 import { WritingMarkdownLocales } from "@/components/WritingMarkdownLocales";
+import { WritingReadTracker } from "@/components/WritingReadTracker";
 import { loadWritingMarkdown } from "@/lib/loadWritingMarkdown";
 import { getWritingBySlug, writingPieces } from "@/lib/writing";
 
@@ -48,11 +49,13 @@ export default function WritingPiecePage({ params }: Props) {
     <main className="flex min-h-0 w-full flex-1 flex-col">
       <div className="flex w-full flex-1 flex-col items-center px-6 py-12 pb-24 md:px-10 md:py-16 md:pb-28">
         <article className="w-full max-w-2xl shrink-0">
+          <WritingReadTracker slug={piece.slug} title={piece.title} />
           {localeBundles != null && localeBundles.length > 0 ? (
             <WritingMarkdownLocales
               bundles={localeBundles}
               title={piece.title}
               date={piece.date}
+              slug={piece.slug}
             />
           ) : (
             <>
@@ -60,6 +63,7 @@ export default function WritingPiecePage({ params }: Props) {
                 <Link
                   href="/writing"
                   className="text-sm text-neutral-500 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-800"
+                  data-attr="Writing: Back"
                 >
                   ← Writing
                 </Link>
