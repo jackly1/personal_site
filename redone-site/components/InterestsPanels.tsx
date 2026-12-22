@@ -24,6 +24,7 @@ export default function InterestsPanels() {
       <Link
         href="/films"
         className="group flex min-h-0 flex-[1.35] flex-col items-center justify-center px-4 py-3 transition-colors hover:bg-neutral-50 md:py-4"
+        data-attr="Interests: Film"
       >
         <span className="mb-2 shrink-0 text-xl font-bold text-neutral-900 md:text-2xl">
           Film
@@ -43,6 +44,7 @@ export default function InterestsPanels() {
       <Link
         href="/books"
         className="group flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-3 transition-colors hover:bg-neutral-50 md:py-4"
+        data-attr="Interests: Books"
       >
         <span className="mb-2 shrink-0 text-xl font-bold text-neutral-900 md:text-2xl">
           Books

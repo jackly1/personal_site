@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { capture } from '@/lib/analytics';
 
 const GAP_PX = 6;
 /** Reserved height below the image when `notes` is set (layout + short caption). */
@@ -122,8 +123,22 @@ export function ImageMasonry({
   layoutMode?: 'masonry' | 'ordered';
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const hoveredRef = useRef(new Set<number>());
   const [containerWidth, setContainerWidth] = useState(0);
   const [sizes, setSizes] = useState<Record<number, Size>>({});
+
+  const onItemEngage = useCallback(
+    (item: MasonryItem) => {
+      if (hoveredRef.current.has(item.id)) return;
+      hoveredRef.current.add(item.id);
+      capture('gallery_item_hovered', {
+        id: item.id,
+        title: item.title?.trim() || item.alt || imageAlt,
+        gallery: imageAlt,
+      });
+    },
+    [imageAlt]
+  );
 
   useEffect(() => {
     setSizes({});
@@ -206,6 +221,9 @@ export function ImageMasonry({
                 <li
                   key={item.id}
                   tabIndex={showHover ? 0 : undefined}
+                  data-attr={`${imageAlt}: ${item.title?.trim() || item.alt || item.src}`}
+                  onMouseEnter={() => onItemEngage(item)}
+                  onFocus={() => onItemEngage(item)}
                   className={`group/item relative flex min-h-0 min-w-0 flex-col outline-none ring-offset-2 focus-visible:z-30 focus-visible:ring-2 focus-visible:ring-neutral-400 ${
                     showHover ? 'overflow-visible hover:z-30' : 'overflow-hidden'
                   }`}
@@ -273,6 +291,9 @@ export function ImageMasonry({
               <li
                 key={item.id}
                 tabIndex={showHover ? 0 : undefined}
+                data-attr={`${imageAlt}: ${item.title?.trim() || item.alt || item.src}`}
+                onMouseEnter={() => onItemEngage(item)}
+                onFocus={() => onItemEngage(item)}
                 className={`group/item absolute flex flex-col outline-none ring-offset-2 focus-visible:z-30 focus-visible:ring-2 focus-visible:ring-neutral-400 ${
                   showHover ? 'overflow-visible hover:z-30' : 'overflow-hidden'
                 }`}

@@ -35,6 +35,7 @@ const components: Components = {
       className="text-neutral-800 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-950"
       target={href?.startsWith("http") ? "_blank" : undefined}
       rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+      data-attr={href ? `Writing link: ${href}` : "Writing link"}
     >
       {children}
     </a>

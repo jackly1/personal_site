@@ -15,7 +15,10 @@ export default function BioPage() {
                                 My name is Jack, I am an AI Product Manager at
                                 <b>
                                     {" "}
-                                    <a href="https://www.linkedin.com/company/prospertechnologies/">
+                                    <a
+                                        href="https://www.linkedin.com/company/prospertechnologies/"
+                                        data-attr="Bio: Prosper AI"
+                                    >
                                         Prosper AI
                                     </a>
                                 </b>
@@ -26,19 +29,19 @@ export default function BioPage() {
                                 a B.S. in Computer Science and Spanish, and a
                                 minor in Global Media Studies (Film). I love{" "}
                                 <b>
-                                    <a href="/films">film</a>
+                                    <a href="/films" data-attr="Bio: Film">film</a>
                                 </b>
                                 {""}, a good{" "}
                                 <b>
-                                    <a href="/books">book</a>
+                                    <a href="/books" data-attr="Bio: Books">book</a>
                                 </b>
                                 {""}, riding my{" "}
                                 <b>
-                                    <a href="/misc">bike</a>
+                                    <a href="/misc" data-attr="Bio: Bike">bike</a>
                                 </b>
                                 {""}, composting,{" "}
                                 <b>
-                                    <a href="/writing">writing</a>
+                                    <a href="/writing" data-attr="Bio: Writing">writing</a>
                                 </b>
                                 {""} occasionally, and tech that genuinely helps
                                 people.
@@ -57,13 +60,20 @@ export default function BioPage() {
                             </p>
                             <p>At first each{" "}
                                 <b>
-                                    <a href="/projects">project</a>
+                                    <a href="/projects" data-attr="Bio: Projects">project</a>
                                 </b>{" "}
                                 was an explorative effort in translating my
                                 education to this appreciation. And, most
                                 recently,{" "}
                                 <b>
-                                    <a href="repertory.nyc">Repertory NYC</a>
+                                    <a
+                                        href="https://repertory.nyc"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        data-attr="Bio: Repertory NYC"
+                                    >
+                                        Repertory NYC
+                                    </a>
                                 </b>{" "}
                                 has been my attempt in translating the hidden,
                                 fragmented language of NYC's film scene into a
@@ -75,6 +85,7 @@ export default function BioPage() {
                             <a
                                 href="mailto:jacklilleyerington@gmail.com"
                                 className="block font-bold text-neutral-800 transition-colors hover:text-neutral-900"
+                                data-attr="Bio: Email"
                             >
                                 jacklilleyerington@gmail.com
                             </a>
@@ -83,6 +94,7 @@ export default function BioPage() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="block font-bold text-neutral-800 transition-colors hover:text-neutral-900"
+                                data-attr="Bio: LinkedIn"
                             >
                                 LinkedIn
                             </a>
@@ -94,6 +106,7 @@ export default function BioPage() {
                                 className="mt-8 inline-flex transition-opacity hover:opacity-70"
                                 title="Michigan Webring"
                                 aria-label="Michigan Webring"
+                                data-attr="Bio: Michigan Webring"
                             >
                                 <img
                                     src="https://michigan-webring.vercel.app/images/michigan-logo-black.svg"

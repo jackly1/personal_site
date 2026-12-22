@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { imagePool } from '@/data/images';
+import { capture } from '@/lib/analytics';
 
 const MOLLY_SRC = '/static/self/molly_pic_1.JPEG';
 
@@ -25,6 +26,7 @@ const IMG_TRANSLATE_Y_PX = 0;
 export default function BioPhotoHover() {
   const [idx, setIdx] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const capturedHoverRef = useRef(false);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -35,6 +37,10 @@ export default function BioPhotoHover() {
 
   const handleEnter = () => {
     clearTimer();
+    if (!capturedHoverRef.current) {
+      capturedHoverRef.current = true;
+      capture('bio_photo_cycled', { photo_count: PHOTOS.length });
+    }
     timerRef.current = setInterval(() => {
       setIdx((prev) => (prev + 1) % PHOTOS.length);
     }, INTERVAL_MS);

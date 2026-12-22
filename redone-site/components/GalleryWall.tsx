@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { galleryImagePool, type GalleryImage } from '@/data/images';
+import { capture, galleryItemLabel } from '@/lib/analytics';
 import { scheduleRestOfPoolAfterHome } from '@/lib/prefetchSiteImages';
 
 function mulberry32(seed: number) {
@@ -768,6 +769,15 @@ export default function GalleryWall() {
         if (idx === null) return;
 
         const bb = bodiesRef.current[idx];
+        if (!bb) return;
+        if (blockNextClickRef.current) {
+          capture('gallery_image_dragged', {
+            label: galleryItemLabel(bb.image),
+            type: bb.image.type,
+            title: bb.image.title?.trim() || bb.image.alt || bb.image.src,
+            destination: ROUTES[bb.image.type],
+          });
+        }
         bb.vx = lastVelRef.current.vx;
         bb.vy = lastVelRef.current.vy;
         const sp = Math.hypot(bb.vx, bb.vy);
@@ -787,12 +797,21 @@ export default function GalleryWall() {
     return () => window.removeEventListener('pointerdown', onPointerDown, true);
   }, []);
 
-  const onLinkClick = useCallback((e: React.MouseEvent) => {
+  const onLinkClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
     if (blockNextClickRef.current) {
       e.preventDefault();
       e.stopPropagation();
       blockNextClickRef.current = false;
+      return;
     }
+
+    const el = e.currentTarget;
+    capture('gallery_image_opened', {
+      label: el.getAttribute('data-attr'),
+      type: el.getAttribute('data-ph-capture-attribute-type'),
+      title: el.getAttribute('data-ph-capture-attribute-title'),
+      destination: el.getAttribute('href'),
+    });
   }, []);
 
   if (bodies.length === 0) {
@@ -817,34 +836,43 @@ export default function GalleryWall() {
       className="relative w-full touch-none select-none overflow-hidden bg-[#fafafa]"
       style={{ height: 'calc(100vh - 96px)' }}
     >
-      {bodies.map((b, index) => (
-        <Link
-          key={b.key}
-          ref={(el) => {
-            linkRefs.current[index] = el;
-            if (el && bodiesRef.current[index]) {
-              const bb = bodiesRef.current[index];
-              el.style.transform = `translate(${bb.x}px, ${bb.y}px)`;
-            }
-          }}
-          href={ROUTES[b.image.type]}
-          onClickCapture={onLinkClick}
-          className="absolute left-0 top-0 block will-change-transform transition-opacity duration-200 hover:opacity-[0.85]"
-          style={{
-            width: b.w,
-            height: b.h,
-          }}
-          draggable={false}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={b.image.src}
-            alt={b.image.alt}
-            className="h-full w-full object-contain pointer-events-none"
+      {bodies.map((b, index) => {
+        const label = galleryItemLabel(b.image);
+        const title = b.image.title?.trim() || b.image.alt || b.image.src;
+        return (
+          <Link
+            key={b.key}
+            ref={(el) => {
+              linkRefs.current[index] = el;
+              if (el && bodiesRef.current[index]) {
+                const bb = bodiesRef.current[index];
+                el.style.transform = `translate(${bb.x}px, ${bb.y}px)`;
+              }
+            }}
+            href={ROUTES[b.image.type]}
+            onClickCapture={onLinkClick}
+            className="absolute left-0 top-0 block will-change-transform transition-opacity duration-200 hover:opacity-[0.85]"
+            style={{
+              width: b.w,
+              height: b.h,
+            }}
             draggable={false}
-          />
-        </Link>
-      ))}
+            aria-label={label}
+            data-attr={label}
+            data-ph-capture-attribute-type={b.image.type}
+            data-ph-capture-attribute-title={title}
+            data-ph-capture-attribute-destination={ROUTES[b.image.type]}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={b.image.src}
+              alt={b.image.alt || title}
+              className="h-full w-full object-contain pointer-events-none"
+              draggable={false}
+            />
+          </Link>
+        );
+      })}
     </div>
   );
 }

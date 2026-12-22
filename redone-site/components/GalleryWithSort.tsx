@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { GalleryImage } from '@/data/images';
 import { ImageMasonry } from '@/components/ImageMasonry';
+import { capture } from '@/lib/analytics';
 
 export type GallerySortMode = 'random' | 'alpha' | 'ranked';
 
@@ -100,7 +101,8 @@ export function GalleryWithSort({
     if (mode === 'random') {
       setRandomVersion((v) => v + 1);
     }
-  }, []);
+    capture('gallery_sort_changed', { gallery: title, mode });
+  }, [title]);
 
   const sortOptions = useMemo(
     () =>
@@ -148,6 +150,7 @@ export function GalleryWithSort({
                   key={mode}
                   type="button"
                   onClick={() => handleSort(mode)}
+                  data-attr={`${title} sort: ${label}`}
                   className={`rounded px-2 py-1 transition-colors ${
                     sortMode === mode
                       ? 'bg-neutral-200 text-neutral-900'
@@ -164,6 +167,7 @@ export function GalleryWithSort({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={linkClass}
+                data-attr={`${title}: ${headerLink.label}`}
               >
                 {headerLink.label}
               </a>
